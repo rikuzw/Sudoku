@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap');
+
+:root {
+    --bg: #faf6ee;
+    --bg-cell: #f3ede2;
+    --text-color: #3b2f23;
+    --filled-bg: #e8e1d2;
+    --alt-text-color: #ffffffff;
+
+    --highlighted: #f6e9c9;
+    --selected: #ead6c6;
+    --input: #f3e6dc;
+    --error: #b94a48;
+
+    --cell-size: 8vmin;
+    --border-radius: 0.5vmin;
+    --gap: 0.5vmin;
+
+    --font-size: 3vmin;
+}
+
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg);
+    font-family: 'Cormorant';
+    user-select: none;
+}
+
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background: url(../img/background.jpg);
+}
+
+.site-header {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.header-container {
+    width: 100%;
+    height: auto;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2vmin;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-image {
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+
+.site-title {
+    font-size: 60px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-family: 'Cinzel';
+    font-weight: 400;
+}
+
+.header-btn {
+    text-decoration: none;
+    color: var(--text-color);
+    font-size: 20px;
+    margin: 0 15px 0 15px;
+}
+
+.wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2vmin;
+    background-color: var(--bg);
+    border-radius: 20px;
+    padding: 30px 50px 30px 50px;
+    margin-bottom: 50px;
+}
+
+
+.game-area {
+    display: flex;
+    align-items: stretch;  
+    justify-content: center; 
+    gap: 3vmin;
+    width: 100%;
+    position: relative;
+}
+
+.top-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.difficulty {
+    font-size: 2vmin;
+    white-space: nowrap;
+    margin-right: 0.5vmin;
+    display: flex;
+    align-items: center;
+    height: 100%;
+    line-height: 1;
+}
+
+.levels {
+    display: flex;
+    gap: var(--gap);
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.level,
+.new-game {
+    padding: 0.8vmin 1.5vmin;
+    font-size: 2vmin;
+    cursor: pointer;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--bg-cell);
+    white-space: nowrap;
+    font-family: 'Cormorant';
+}
+
+.level.selected {
+    background-color: var(--selected);
+    font-weight: bold;
+}
+
+.timer {
+    font-size: 3vmin;
+    color: var(--text-color);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(9, auto);
+    grid-template-rows: repeat(9, auto);
+    gap: var(--gap);
+}
+
+.cell {
+    display: flex;
+    position: relative;
+    justify-content: center;
+    align-items: center;
+    height: var(--cell-size);
+    width: var(--cell-size);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-cell);
+    color: var(--text-color);
+    font-size: var(--font-size);
+    cursor: pointer;
+}
+
+.cell.user-input {
+    background-color: var(--input); 
+}
+
+.cell.filled {
+    background-color: var(--filled-bg);
+}
+
+.cell.highlighted {
+    background-color: var(--highlighted);
+}
+
+.cell.selected {
+    background-color: var(--selected);
+}
+
+.cell.error {
+    background-color: var(--error);
+    color: var(--alt-text-color);
+}
+
+
+.cell:nth-child(3),
+.cell:nth-child(6) {
+    margin-right: var(--gap);
+}
+
+.cell:nth-child(19),
+.cell:nth-child(46) {
+    margin-bottom: var(--gap);
+}
+
+
+.numbers {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    grid-template-rows: repeat(4, 1fr);  
+    gap: var(--gap);
+    height: 100%;
+    align-content: stretch;
+}
+
+.number,
+.remove,
+.undo,
+.notes-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: var(--cell-size);
+    width: var(--cell-size);
+    border-radius: var(--border-radius);
+    background-color: var(--bg-cell);
+    font-size: var(--font-size);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.notes-toggle.selected {
+    background-color: var(--selected);
+}
+
+
+.notes {
+    position: absolute;
+    top: 0;
+    left: 0;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+
+    font-size: 1.5vmin;
+    line-height: 1;
+
+    pointer-events: none;
+}
+
+.notes span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.8;
+}
+
+.shake {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0% { transform: scale(1.2); }
+    25% { transform: scale(1.2) rotate(30deg); }
+    50% { transform: scale(1.2) rotate(-30deg); }
+}
+
+.zoom {
+    animation: zoom 0.5s ease-in-out;
+}
+
+@keyframes zoom {
+    0% { transform: scale(1.2); }
+}
+
+.footer-text {
+    font-size: 15px;
+    margin-bottom: 20px;
+    color: var(--text-color);
+}
+
+.header-btn.active {
+    position: relative;
+}
+
+.header-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background-color: var(--text-color);
+    border-radius: 10px;
+}
+
+.sub-wrap {
+    width: 100%;
+    max-width: 1200px;
+}
+
+.sub-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 5vmin;
+
+    width: 100%;
+}
+
+.sub-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3vmin;
+}
+
+.sub-title {
+    font-size: 4.5vmin;
+    color: var(--text-color);
+    font-family: 'Cinzel';
+    font-weight: 500;
+}
+
+.sub-description {
+    font-size: 2vmin;
+    line-height: 1.8;
+    color: var(--text-color);
+    max-width: 850px;
+}
+
+.sub-subtitle {
+    font-size: 3vmin;
+    margin-bottom: 1.5vmin;
+    color: var(--text-color);
+    font-family: 'Cinzel';
+    font-weight: 500;
+}
+
+.sub-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2vmin;
+    padding-left: 2vmin;
+    color: var(--text-color);
+    font-size: 1.9vmin;
+    line-height: 1.7;
+}
